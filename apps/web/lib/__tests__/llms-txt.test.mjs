@@ -17,10 +17,14 @@ async function loadRoute() {
   const siteUrl = toDataUrl(readFileSync(new URL("../../app/site.ts", import.meta.url), "utf8"));
   const routeSrc = readFileSync(new URL("../../app/llms.txt/route.ts", import.meta.url), "utf8")
     .replace('from "../site"', `from "${siteUrl}"`);
-  return import(toDataUrl(routeSrc));
+  const llmsUrl = toDataUrl(routeSrc);
+  const agentsSrc = readFileSync(new URL("../../app/agents.md/route.ts", import.meta.url), "utf8")
+    .replace('from "../llms.txt/route"', `from "${llmsUrl}"`);
+  return { llms: await import(llmsUrl), agents: await import(toDataUrl(agentsSrc)) };
 }
 
-const { GET } = await loadRoute();
+const { llms, agents } = await loadRoute();
+const { GET } = llms;
 const body = await (await GET()).text();
 
 test("llms.txt says the dashboard is locked and not open to visitors", () => {
@@ -45,4 +49,11 @@ test("llms.txt still identifies the product and its owner", () => {
   assert.match(body, /# Suede Cinema/);
   assert.match(body, /Suede AI/);
   assert.match(body, /producer\.suedeai\.ai/);
+});
+
+test("/agents.md serves the llms.txt body as noindex markdown", async () => {
+  const res = await agents.GET();
+  assert.equal(await res.text(), body);
+  assert.equal(res.headers.get("content-type"), "text/markdown; charset=utf-8");
+  assert.equal(res.headers.get("x-robots-tag"), "noindex");
 });

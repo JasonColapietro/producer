@@ -26,10 +26,10 @@ test("right password with any user -> ok", () => {
 });
 
 test("public paths are exactly the crawl files, cron, oauth callback and assets", () => {
-  for (const p of ["/robots.txt", "/sitemap.xml", "/llms.txt", "/api/cron/tick", "/api/youtube/callback", "/_next/static/chunks/a.js", "/favicon.ico", "/opengraph-image"]) {
+  for (const p of ["/robots.txt", "/sitemap.xml", "/llms.txt", "/agents.md", "/AGENTS.md", "/api/cron/tick", "/api/youtube/callback", "/_next/static/chunks/a.js", "/favicon.ico", "/opengraph-image"]) {
     assert.equal(isPublicPath(p), true, p);
   }
-  for (const p of ["/", "/plans", "/job/abc", "/api/voiceover", "/api/youtube/connect", "/robots.txt.bak"]) {
+  for (const p of ["/", "/plans", "/job/abc", "/api/voiceover", "/api/youtube/connect", "/robots.txt.bak", "/agents.md.bak"]) {
     assert.equal(isPublicPath(p), false, p);
   }
 });
