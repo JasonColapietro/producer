@@ -28,6 +28,8 @@ const PUBLIC_EXACT = new Set([
   "/robots.txt",
   "/sitemap.xml",
   "/llms.txt",
+  "/agents.md", // same body as /llms.txt
+  "/AGENTS.md", // rewritten to /agents.md after this gate runs
   "/favicon.ico",
   "/api/cron/tick", // carries its own bearer check
   "/api/youtube/callback", // OAuth return leg must be reachable; its `state` is HMAC-bound, see oauth-state.ts
