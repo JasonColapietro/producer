@@ -197,7 +197,7 @@ export default async function Dashboard() {
       </div>
 
       <footer className="footer">
-        <span>Suede Cinema — the AI video studio by Suede.</span>
+        <span>Suede Cinema — the AI video studio by Suede (Suede AI).</span>
         <span>
           <a href="https://suedeai.ai">suedeai.ai</a>
         </span>
