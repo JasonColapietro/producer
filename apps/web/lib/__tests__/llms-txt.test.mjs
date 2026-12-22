@@ -47,8 +47,23 @@ test("no sentence claims the host is available without also saying it is locked"
 
 test("llms.txt still identifies the product and its owner", () => {
   assert.match(body, /# Suede Cinema/);
-  assert.match(body, /Suede AI/);
+  assert.match(body, /Company: Suede \(https:\/\/suedeai\.ai\)\./);
   assert.match(body, /producer\.suedeai\.ai/);
+});
+
+// Owner naming rules, 2026-12-21: the company is Suede; Suede AI and Suede Labs
+// are current names, carried once by the name line, never "formerly".
+test("llms.txt names the company Suede and carries the name line once", () => {
+  assert.equal(body.split("Suede is also known as Suede AI and Suede Labs.").length - 1, 1);
+  assert.doesNotMatch(body, /Suede Labs AI|Suede AI SEO/i);
+  for (const m of body.matchAll(/\b(?:formerly|former names?|previously)\b/gi)) {
+    const window = body.slice(Math.max(0, m.index - 160), m.index + m[0].length + 160);
+    assert.doesNotMatch(window, /\bSuede\s+(?:AI|Labs)\b/i, `"${m[0]}" next to Suede AI or Suede Labs`);
+  }
+  const others = body
+    .replace("Suede is also known as Suede AI and Suede Labs.", "")
+    .replace(/Producer by Suede Labs/g, "");
+  assert.doesNotMatch(others, /\bSuede (?:AI|Labs)\b/);
 });
 
 test("/agents.md serves the llms.txt body as noindex markdown", async () => {
